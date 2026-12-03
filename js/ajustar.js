@@ -12,7 +12,7 @@
   const panel = $('.panel-comparar'), comp = $('.panel-comparar .comparador');
 
   const fotos = [];          // {clave, archivo, nombre, mp, estado, inicio, blob, salida, segundos, info, el, urlDespues}
-  let motor = null, motorListo = false, enEspera = [], contador = 0, midiendo = false;
+  let motor = null, motorListo = false, enEspera = [], contador = 0, midiendo = false, armandoZip = false;
   let elegida = null, urlAntes = null;
 
   /* ---------- Elegir o soltar fotos ---------- */
@@ -54,7 +54,7 @@
   /* ---------- Motor ---------- */
   function crearMotor() {
     motorListo = false;
-    motor = new Worker('js/ajustar-motor.js?v=1', { type: 'module' });
+    motor = new Worker('js/ajustar-motor.js?v=2', { type: 'module' });
     motor.onmessage = (e) => recibir(e.data);
     motor.onerror = (e) => {
       e.preventDefault();
@@ -162,8 +162,8 @@
 
   bZip.addEventListener('click', async () => {
     const listas = fotos.filter((f) => f.estado === 'lista');
-    if (listas.length === 1) return bajar(listas[0].blob, listas[0].salida);
-    bZip.disabled = true; const antes = bZip.textContent; bZip.textContent = 'Preparando…';
+    if (listas.length === 1) return bajar(listas[0].blob, listas[0].salida, listas);
+    armandoZip = true; actualizar();
     try {
       await cargarScript(JSZIP);
       const zip = new JSZip(), usados = new Set();
@@ -173,11 +173,11 @@
         usados.add(n.toLowerCase());
         zip.file(n, f.blob);
       }
-      bajar(await zip.generateAsync({ type: 'blob', compression: 'STORE' }), 'fotos ajustadas.zip');
+      bajar(await zip.generateAsync({ type: 'blob', compression: 'STORE' }), 'fotos ajustadas.zip', listas);
     } catch (e) {
       alert('No se pudo armar el archivo .zip. Descárgalas una por una.');
     }
-    bZip.textContent = antes; actualizar();
+    armandoZip = false; actualizar();
   });
 
   bLimpiar.addEventListener('click', () => {
@@ -185,17 +185,18 @@
     const sinBajar = fotos.some((f) => f.estado === 'lista' && !f.bajada);
     if ((pendientes || sinBajar) && !confirm('¿Quitar todas las fotos de la página? Las ajustadas que no descargaste se pierden.')) return;
     if (pendientes) { if (motor) motor.terminate(); motor = null; motorListo = false; enEspera = []; motorEl.hidden = true; }
+    if (motorEl.classList.contains('falla')) motorEl.hidden = true;   // se va también el aviso de error
     cerrarPanel();
     fotos.forEach((f) => { if (f.urlMini) URL.revokeObjectURL(f.urlMini); if (f.urlDespues) URL.revokeObjectURL(f.urlDespues); });
     fotos.length = 0; lista.innerHTML = ''; acciones.hidden = true;
   });
 
-  function bajar(blob, nombre) {
+  function bajar(blob, nombre, incluidas) {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob); a.download = nombre;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-    fotos.forEach((f) => { if (f.blob === blob || nombre.endsWith('.zip')) f.bajada = true; });
+    incluidas.forEach((f) => { f.bajada = true; });
   }
 
   function cargarScript(src) {
@@ -225,7 +226,7 @@
     li.querySelector('.nombre').title = f.archivo.name;
     li.querySelector('.mini img').alt = f.archivo.name;
     li.querySelector('.mini').addEventListener('click', () => { if (f.estado === 'lista') mostrar(f); });
-    li.querySelector('.bajar').addEventListener('click', (e) => { e.preventDefault(); bajar(f.blob, f.salida); });
+    li.querySelector('.bajar').addEventListener('click', (e) => { e.preventDefault(); bajar(f.blob, f.salida, [f]); });
     return li;
   }
 
@@ -283,8 +284,8 @@
     resumen.innerHTML = t;
     bDetener.hidden = !faltan;
     bSeguir.hidden = !detenidas || !!faltan;
-    bZip.disabled = !listas;
-    bZip.textContent = listas > 1 ? `Descargar todas (${listas})` : 'Descargar';
+    bZip.disabled = armandoZip || !listas;
+    bZip.textContent = armandoZip ? 'Preparando…' : listas > 1 ? `Descargar todas (${listas})` : 'Descargar';
   }
   setInterval(() => {
     const f = fotos.find((x) => x.estado === 'ajustando');
@@ -361,7 +362,7 @@
   }
   const desdeX = (x) => { const r = comp.getBoundingClientRect(); poner((x - r.left) / r.width * 100); };
   const empezar = (e) => { arrastrando = true; toque = null; try { comp.setPointerCapture(e.pointerId); } catch (_) {} desdeX(e.clientX); };
-  comp.addEventListener('pointerdown', (e) => { if (e.pointerType === 'touch') toque = { x: e.clientX, y: e.clientY }; else empezar(e); });
+  comp.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; if (e.pointerType === 'touch') toque = { x: e.clientX, y: e.clientY }; else empezar(e); });
   comp.addEventListener('pointermove', (e) => {
     if (arrastrando) return desdeX(e.clientX);
     if (!toque) return;

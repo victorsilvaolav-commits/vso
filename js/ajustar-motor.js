@@ -62,7 +62,13 @@ async function trabajar() {
     for (const clave of claves) {
       postMessage({ tipo: 'empieza', clave });
       try {
-        if (lote.megapixeles) web.reducir(clave, lote.megapixeles);
+        if (lote.megapixeles) {
+          try { web.reducir(clave, lote.megapixeles); } catch (err) {
+            if (!/UnidentifiedImageError|image file is truncated|broken data stream|broken PNG/i.test(texto(err))) throw err;
+            postMessage({ tipo: 'foto', clave, estado: 'error', info: 'el archivo está dañado o no es una imagen' });
+            continue;
+          }
+        }
         const r = JSON.parse(web.ajustar(clave));
         if (r.estado === 'lista') {
           const bytes = py.FS.readFile(r.ruta);

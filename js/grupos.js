@@ -21,9 +21,9 @@ window.GRUPOS = {
     { titulo: 'Gatos', fotos: ['17906070361861797', '18043956958975744', '18230718466027203', '18173219533184315'] },
     { titulo: 'Arañas', fotos: ['17858092010621560', '18240560320066581', '17888278853428711'] }
   ],
-  // Un montón por cada matrimonio
+  // Un montón por cada matrimonio. 'detalle' = lugar y fecha, sale debajo del título (es opcional)
   'matrimonios': [
-    { titulo: 'Matrimonio en el jardín', fotos: ['36-matrimonio-novios-bailando', '34-matrimonio-brindis', '35-matrimonio-baile-pista', '37-matrimonio-grupo-jardin'] },
+    { titulo: 'Matrimonio Matus', detalle: 'Centro de Eventos Área 51 · septiembre de 2026', fotos: ['36-matrimonio-novios-bailando', '34-matrimonio-brindis', '35-matrimonio-baile-pista', '37-matrimonio-grupo-jardin'] },
     { titulo: 'Matrimonio de noche', fotos: ['29-matrimonio-foto-grupal', '31-matrimonio-libreta-pareja', '28-matrimonio-fiesta-novio'] },
     { titulo: 'Ceremonia bajo el arco', fotos: ['32-matrimonio-altar-jardin', '33-matrimonio-libreta-registro'] },
     { titulo: 'Ceremonia en el campo', fotos: ['30-matrimonio-ceremonia-campo'] }

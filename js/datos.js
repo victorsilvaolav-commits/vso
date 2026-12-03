@@ -9,7 +9,7 @@ window.PORTAFOLIO = [
  {
   "id": "matrimonios",
   "titulo": "Matrimonios",
-  "bajada": "Ceremonias y celebraciones, y sobre todo la gente que hace especial ese día.",
+  "bajada": "La ceremonia, el brindis, las fotos con la familia y la fiesta.",
   "portada": "matrimonios/34-matrimonio-brindis",
   "fotos": [
    {
@@ -57,7 +57,7 @@ window.PORTAFOLIO = [
  {
   "id": "fotomontajes",
   "titulo": "Fotomontajes",
-  "bajada": "Ediciones y composiciones que hice a partir de mis propias fotos, para mostrar cómo una toma simple puede convertirse en otra cosa.",
+  "bajada": "Imágenes que armé en Photoshop a partir de mis propias fotos.",
   "portada": "01-globo-editado",
   "comparar": {
    "antes": "globo-antes",
@@ -84,10 +84,6 @@ window.PORTAFOLIO = [
    {
     "f": "03-amigos-notebook",
     "t": "Tres de mí"
-   },
-   {
-    "f": "35-fotomontaje-piramide",
-    "t": "Ofrenda"
    }
   ]
  },
@@ -134,7 +130,7 @@ window.PORTAFOLIO = [
  {
   "id": "conciertos",
   "titulo": "Conciertos",
-  "bajada": "Música en vivo, con la luz del escenario y la energía de la gente.",
+  "bajada": "Bandas en vivo en Curicó y Santiago, con la luz que había en el escenario.",
   "portada": "conciertos/17969709565847386",
   "fotos": [
    {

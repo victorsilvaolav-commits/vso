@@ -7,7 +7,7 @@
   <meta name="description" content="Portafolio de Víctor Silva, diseñador gráfico y fotógrafo de Curicó: fotos de noche, naturaleza, conciertos, marchas y fotomontajes.">
   <meta name="theme-color" content="#1A2129">
   <link rel="icon" href="img/vso-oficial-simbolo-oscuro.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/estilo.css?v=9">
+  <link rel="stylesheet" href="css/estilo.css?v=15">
 </head>
 <body data-pagina="inicio">
 
@@ -17,13 +17,14 @@
       <a class="marca" href="index.html" aria-label="Víctor Silva, inicio"><img src="img/vso-simbolo.svg" alt=""><span>Víctor Silva</span></a>
       <button class="boton-menu" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
       <nav class="menu" aria-label="Principal">
+        <a href="index.html#sobre-mi">Sobre mí</a>
         <div class="desplegar">
-          <button aria-expanded="false" aria-haspopup="true">Portafolio <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></button>
+          <button aria-expanded="false" aria-haspopup="true">Proyectos <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 1l4 4 4-4"/></svg></button>
           <div class="submenu"></div>
         </div>
         <a href="index.html#cuadros">Cuadros</a>
+        <a href="index.html#experiencia">Experiencia</a>
         <a href="ajustar.html">VSO App</a>
-        <a href="index.html#sobre-mi">Sobre mí</a>
         <a href="index.html#contacto">Contacto</a>
       </nav>
     </div>
@@ -82,42 +83,51 @@
     </div>
   </section>
 
-  <!-- 3 · CUADROS DE GENERACIÓN: diseño gráfico. El cuadro 3D es el modelo real del marco de pino (Blender),
-       con los diseños 2026 dentro, y una línea de tiempo. Imágenes: herramientas web v2/armar_cuadros.py · js/cuadros.js -->
-  <section class="seccion clara cuadros" id="cuadros">
-    <div class="contenedor cuadros-grid">
+  <!-- 3 · SOBRE MÍ: quién soy, formación, especialidades y por qué diseño -->
+  <section class="seccion clara sobre" id="sobre-mi">
+    <div class="contenedor">
       <div class="aparece">
-        <span class="etiqueta">Diseño gráfico</span>
-        <h2 class="titulo-seccion">Cuadros de<br><span class="subrayar">generación<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11C60 17 130 3 197 10"/></svg></span></h2>
-        <p class="texto-suave">Para Silva Fotografías diseño los cuadros de curso y de licenciatura. Cada uno lleva el retrato del alumno, la foto del curso y la lista de todos sus compañeros, pensado para que quede colgado en la casa por muchos años.</p>
-        <div class="cuadros-miniaturas" role="group" aria-label="Elige un diseño para verlo en el cuadro">
-          <button type="button" aria-pressed="true" data-n="1" aria-label="Cuarto medio, Atención de Párvulos"><img src="img/cuadros/3d/mini-1.jpg" alt="" width="80" height="128"></button>
-          <button type="button" aria-pressed="false" data-n="2" aria-label="Cuarto medio, técnico-profesional"><img src="img/cuadros/3d/mini-2.jpg" alt="" width="80" height="128"></button>
-          <button type="button" aria-pressed="false" data-n="3" aria-label="Cuarto medio, científico-humanista"><img src="img/cuadros/3d/mini-3.jpg" alt="" width="80" height="128"></button>
-        </div>
-        <a class="boton" href="categoria.html?c=cuadros-de-generacion">Ver todos los cuadros <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+        <span class="etiqueta">Sobre mí</span>
+        <h2 class="titulo-seccion">Crecí entre cámaras y hoy también diseño</h2>
+        <figure class="retrato">
+          <span class="arco"><img src="fotos/05-cara-en-cortes.jpg" alt="Fotomontaje de Víctor Silva: su cara en cuatro cortes" loading="lazy"></span>
+        </figure>
       </div>
-      <div class="cuadro3d-escena aparece">
-        <!-- Modelo de Blender del marco de pino de 36 × 50 (img/cuadros/3d/cuadro.glb). El visor se carga al acercarse. -->
-        <model-viewer id="cuadro3d" src="img/cuadros/3d/cuadro.glb" alt="Cuadro de generación en marco de pino de 36 × 50, en 3D"
-          camera-controls touch-action="pan-y" disable-zoom disable-pan interaction-prompt="none"
-          camera-orbit="-24deg 86deg 1.42m" min-camera-orbit="-62deg 58deg auto" max-camera-orbit="62deg 112deg auto"
-          field-of-view="24deg" tone-mapping="neutral" shadow-intensity="0" loading="lazy">
-          <img slot="poster" class="poster" src="img/cuadros/3d/poster.webp" width="880" height="1100" alt="Cuadro de generación en marco de pino de 36 × 50">
-        </model-viewer>
-        <p class="mano nota-cuadro">arrástralo para girarlo</p>
+      <div class="aparece">
+        <p>Soy <strong>Víctor Silva</strong>, diseñador gráfico profesional. Mi familia tiene Silva Fotografías en Curicó desde 1974, así que crecí entre cámaras, fotos de curso y cuadros de fin de año. El diseño me vino de herencia. En 2005 hice el primero, un mosaico para el Centro Verbum, con cada niño recortado en óvalo y su nombre abajo.</p>
+        <p>Igual me costó decidirme. Afuera se dice que el diseño no da para vivir, que mejor estudie ingeniería, y por lo mismo me costaba decir que soy fotógrafo. En mi casa nunca fue así: mi familia siempre me apoyó. Hoy lo digo tranquilo: soy diseñador y fotógrafo.</p>
+        <div class="datos">
+          <div><b>Fotografía</b><span>Nocturna, macro, calle, eventos y matrimonios</span></div>
+          <div><b>Diseño</b><span>Identidad y composición</span></div>
+          <div><b>Edición</b><span>Fotomontaje y retoque</span></div>
+        </div>
       </div>
     </div>
-
   </section>
 
-  <!-- 3b · ANTES / DESPUÉS (fotomontaje) -->
+  <!-- 4 · PROPUESTA DE VALOR: qué tipo de diseñador soy, qué resuelvo, qué me diferencia y qué aporto -->
+  <section class="seccion propuesta" id="propuesta">
+    <div class="contenedor">
+      <div class="propuesta-cabeza aparece">
+        <span class="etiqueta">Propuesta de valor</span>
+        <h2 class="titulo-seccion">Donde quieras mirar, siempre hay un <span class="subrayar">diseño<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12C60 5 130 15 197 8"/></svg></span></h2>
+        <p class="texto-suave">Soy diseñador gráfico profesional de la sede INACAP de Curicó y también fotógrafo, y cuando elijo un color o una forma es por algo.</p>
+      </div>
+      <ol class="propuesta-lista">
+        <li class="aparece"><span class="num">01</span><h3>Fotos y cuadros para la casa</h3><p>Casi todo lo que hago lo guarda una familia: el cuadro de la licenciatura, la foto de la primera comunión, las del matrimonio. Por eso cuido que se vea bien impreso, y no solo en la pantalla del celular: reviso la luz de las caras, el color y el enfoque.</p></li>
+        <li class="aparece"><span class="num">02</span><h3>Soy perfeccionista</h3><p>Reviso los detalles hasta que quedan bien, y después busco cómo hacerlo mejor. Así salió VSO App: es el ajuste que uso en las fotos que imprimimos en los eventos, lo he ido corrigiendo con fotos reales de licenciaturas y primeras comuniones, y sigo mejorando y buscando hacer las cosas de forma más eficiente.</p></li>
+        <li class="aparece"><span class="num">03</span><h3>Primero te escucho</h3><p>Me cuentas qué necesitas y para qué es, y trabajo en base a eso. Si creo que de otra forma puede quedar mejor, te lo digo y te muestro mi idea, pero al final decides tú.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5 · ANTES / DESPUÉS (fotomontaje): la sección roja, al medio -->
   <section class="seccion roja antes-despues" id="antes-despues">
     <div class="contenedor">
       <div class="aparece">
         <span class="etiqueta">Fotomontaje</span>
         <h2 class="titulo-seccion">Del original<br>a la <span class="subrayar">idea<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14C50 6 120 4 197 10"/></svg></span></h2>
-        <p class="texto-suave">La foto original es solo una cortina verde, una camisa y un globo azul. Con edición y composición, esa misma toma terminó convertida en un cielo abierto lleno de aves.</p>
+        <p class="texto-suave">En la foto original hay una cortina verde, una camisa y un globo azul. En Photoshop metí un cielo con nubes dentro del globo, convertí la cortina en un paisaje y agregué las aves.</p>
         <a class="boton" href="categoria.html?c=fotomontajes">Ver fotomontajes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
         <p class="mano nota-comparar">arrastra la línea<svg class="flecha-mano" viewBox="0 0 120 60" aria-hidden="true"><path d="M4 44C34 12 76 8 110 28M96 16l15 13-17 8"/></svg></p>
       </div>
@@ -125,13 +135,13 @@
     </div>
   </section>
 
-  <!-- 4 · FOTOS DESTACADAS: carrusel de 12 fotos. Se desliza de lado; al tocar una se ve en grande (no lleva a otra página).
+  <!-- 6 · FOTOS DESTACADAS (proyectos): carrusel de 12 fotos. Se desliza de lado; al tocar una se ve en grande (no lleva a otra página).
        Para cambiar una foto: data-f es la ruta dentro de fotos/ (sin .jpg) y data-t el nombre que sale en grande. -->
   <section class="seccion" id="portafolio">
     <div class="contenedor">
       <div class="cabecera-seccion aparece">
         <div>
-          <span class="etiqueta">Portafolio</span>
+          <span class="etiqueta">Proyectos</span>
           <h2 class="titulo-seccion">Fotos <span class="subrayar">destacadas<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12C60 4 130 16 197 7"/></svg></span></h2>
         </div>
         <div>
@@ -162,29 +172,114 @@
     </div>
   </section>
 
-  <!-- 5 · SOBRE MÍ -->
-  <section class="seccion clara sobre" id="sobre-mi">
-    <div class="contenedor">
+  <!-- 7 · CUADROS DE GENERACIÓN: diseño gráfico. El cuadro 3D es el modelo real del marco de pino (Blender),
+       con los diseños 2026 dentro, y una línea de tiempo. Imágenes: herramientas web v2/armar_cuadros.py · js/cuadros.js -->
+  <section class="seccion clara cuadros" id="cuadros">
+    <div class="contenedor cuadros-grid">
       <div class="aparece">
-        <span class="etiqueta">Sobre mí</span>
-        <h2 class="titulo-seccion">Crecí entre cámaras y hoy también diseño</h2>
-        <figure class="retrato">
-          <span class="arco"><img src="fotos/05-cara-en-cortes.jpg" alt="Fotomontaje de Víctor Silva: su cara en cuatro cortes" loading="lazy"></span>
-        </figure>
+        <span class="etiqueta">Diseño gráfico</span>
+        <h2 class="titulo-seccion">Cuadros de<br><span class="subrayar">generación<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11C60 17 130 3 197 10"/></svg></span></h2>
+        <p class="texto-suave">Para Silva Fotografías diseño los cuadros de curso y de licenciatura. Cada uno lleva el retrato del alumno, la foto del curso y la lista de todos sus compañeros, pensado para que quede colgado en la casa por muchos años.</p>
+        <div class="cuadros-miniaturas" role="group" aria-label="Elige un diseño para verlo en el cuadro">
+          <button type="button" aria-pressed="true" data-n="1" aria-label="Cuarto medio, Atención de Párvulos"><img src="img/cuadros/3d/mini-1.jpg" alt="" width="80" height="128"></button>
+          <button type="button" aria-pressed="false" data-n="2" aria-label="Cuarto medio, técnico-profesional"><img src="img/cuadros/3d/mini-2.jpg" alt="" width="80" height="128"></button>
+          <button type="button" aria-pressed="false" data-n="3" aria-label="Cuarto medio, científico-humanista"><img src="img/cuadros/3d/mini-3.jpg" alt="" width="80" height="128"></button>
+        </div>
+        <a class="boton" href="categoria.html?c=cuadros-de-generacion">Ver todos los cuadros <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
       </div>
-      <div class="aparece">
-        <p>Soy <strong>Víctor Silva</strong>, estudio Diseño Gráfico en INACAP Curicó y hago fotografía hace años. En mi familia siempre hubo cámaras, así que crecí mirando a través de un visor, y de ahí viene mi forma de ver las cosas.</p>
-        <p>Me gusta la parte técnica de la foto, como la exposición larga para sacar el cielo de noche o el macro para lo más pequeño, pero también me importa cómo se ordena la imagen y qué comunica, que es lo que aprendo en diseño. Trato de que cada foto quede bien hecha y que además se note que la hice yo.</p>
-        <div class="datos">
-          <div><b>Fotografía</b><span>Nocturna, macro, calle y eventos</span></div>
-          <div><b>Diseño</b><span>Identidad y composición</span></div>
-          <div><b>Edición</b><span>Fotomontaje y retoque</span></div>
+      <div class="cuadro3d-escena aparece">
+        <!-- Modelo de Blender del marco de pino de 36 × 50 (img/cuadros/3d/cuadro.glb). El visor se carga al acercarse. -->
+        <model-viewer id="cuadro3d" src="img/cuadros/3d/cuadro.glb" alt="Cuadro de generación en marco de pino de 36 × 50, en 3D"
+          camera-controls touch-action="pan-y" disable-zoom disable-pan interaction-prompt="none"
+          camera-orbit="-24deg 86deg 1.42m" min-camera-orbit="-62deg 58deg auto" max-camera-orbit="62deg 112deg auto"
+          field-of-view="24deg" tone-mapping="neutral" shadow-intensity="0" loading="lazy">
+          <img slot="poster" class="poster" src="img/cuadros/3d/poster.webp" width="880" height="1100" alt="Cuadro de generación en marco de pino de 36 × 50">
+        </model-viewer>
+        <p class="mano nota-cuadro">arrástralo para girarlo</p>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 8 · HERRAMIENTAS Y TECNOLOGÍA: programas y equipo -->
+  <section class="seccion herramientas" id="herramientas">
+    <div class="contenedor">
+      <div class="cabecera-seccion aparece">
+        <div>
+          <span class="etiqueta">Herramientas y tecnología</span>
+          <h2 class="titulo-seccion">Con qué <span class="subrayar">trabajo<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11C60 17 130 3 197 10"/></svg></span></h2>
+        </div>
+        <p class="texto-suave">Los programas y el equipo que uso todos los días, en mis proyectos y en los eventos de Silva Fotografías.</p>
+      </div>
+      <div class="herr-grid">
+        <div class="aparece">
+          <h3 class="herr-titulo">Programas</h3>
+          <ul class="programas">
+            <li><span class="sigla">Ps</span><b>Photoshop</b><span>Retoque y fotomontaje</span></li>
+            <li><span class="sigla">Lr</span><b>Lightroom</b><span>La luz y el color de mis fotos</span></li>
+            <li><span class="sigla">Ai</span><b>Illustrator</b><span>Logos y piezas vectoriales, como mi marca VSO</span></li>
+            <li><span class="sigla">Pr</span><b>Premiere Pro</b><span>Edición de video</span></li>
+            <li><span class="sigla">Cc</span><b>CapCut</b><span>Videos cortos para redes</span></li>
+            <li><span class="sigla">Bl</span><b>Blender</b><span>3D, como el cuadro que gira en esta página</span></li>
+          </ul>
+        </div>
+        <div class="aparece">
+          <h3 class="herr-titulo">Equipo</h3>
+          <!-- Fotos del equipo (D:\respaldo\chino\fotos\Empresa CHINO: IMG_7338, DSCN0150, IMG_7306) -->
+          <div class="equipo-fotos" data-galeria>
+            <figure><button class="ev" data-f="equipo/canon-80d" data-t="Mi Canon EOS 80D"><span class="foto"><img src="fotos/equipo/canon-80d.jpg" alt="Cámara Canon EOS 80D sobre una mesa de madera" loading="lazy"></span></button><figcaption class="mano">mi Canon 80D</figcaption></figure>
+            <figure><button class="ev" data-f="equipo/camaras" data-t="Las cámaras de los eventos"><span class="foto"><img src="fotos/equipo/camaras.jpg" alt="Tres cámaras con flash, una al lado de la otra" loading="lazy"></span></button><figcaption class="mano">las de apoyo</figcaption></figure>
+            <figure><button class="ev" data-f="equipo/luz" data-t="Foco con softbox"><span class="foto"><img src="fotos/equipo/luz.jpg" alt="Foco de estudio con un softbox octagonal plateado" loading="lazy"></span></button><figcaption class="mano">la luz</figcaption></figure>
+          </div>
+          <ul class="equipo">
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="4"/></svg><div><b>Canon EOS 80D</b><span>Mi cámara principal, para foto y para video en Full HD.</span></div></li>
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h3l1.5-2h4L16 9h3v9H6z"/><circle cx="12.5" cy="13.5" r="2.8"/><path d="M3 6v9"/></svg><div><b>Canon EOS 60D y Nikon D7500</b><span>Las cámaras de apoyo en los eventos.</span></div></li>
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6"/></svg><div><b>Canon 18–135 mm y Nikkor 105 mm f/2</b><span>Uno sirve para todo el evento; el otro, para retratos con el fondo desenfocado.</span></div></li>
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14l-3 8H8z"/><path d="M12 12v6M8 21l4-3 4 3"/></svg><div><b>Dos focos de luz continua</b><span>Para retratos y fotos de curso con una luz pareja.</span></div></li>
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="1.5"/><path d="M7 14h10v7H7z"/></svg><div><b>Impresoras DNP DS-RX1HS</b><span>Imprimimos en el mismo evento, con dos a cuatro impresoras a la vez.</span></div></li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6 · CONTACTO -->
+  <!-- 9 · EXPERIENCIA PROFESIONAL: Silva Fotografías, matrimonios y la cinta de colegios (insignias en img/colegios/) -->
+  <section class="seccion clara experiencia" id="experiencia">
+    <div class="contenedor exp-grid">
+      <div class="aparece">
+        <span class="etiqueta">Experiencia</span>
+        <h2 class="titulo-seccion">En terreno desde <span class="subrayar">2005<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14C50 6 120 4 197 10"/></svg></span></h2>
+        <p class="texto-suave">Trabajo en Silva Fotografías, la empresa fotográfica de mi familia en Curicó, que partió en 1974. Ahí hago un poco de todo: saco fotos, las edito, las imprimo en el mismo evento y atiendo a las familias que pasan a buscarlas.</p>
+        <ol class="exp-tiempo">
+          <li><b>2005</b><div><h3>Silva Fotografías</h3><p>Me sumé al negocio familiar en edición, impresión y atención. Desde entonces diseño los cuadros de fin de año y hago fotos de curso, licenciaturas y ceremonias religiosas: primeras comuniones, confirmaciones y bautizos.</p></div></li>
+          <li><b>2020</b><div><h3>Matrimonios y eventos</h3><p>Empecé a fotografiar matrimonios, y después también baby showers y celebraciones familiares.</p></div></li>
+          <li class="actual"><b>Hoy</b><div><h3>Foto e impresión en el lugar</h3><p>Llevamos las impresoras al evento, imprimimos ahí mismo y la familia se va con su foto en la mano.</p></div></li>
+        </ol>
+      </div>
+      <div class="exp-fotos aparece">
+        <div class="ev-grid" data-galeria><button class="ev" data-f="eventos/baby-shower-1" data-t="Baby shower, octubre de 2026"><span class="foto"><img src="fotos/eventos/baby-shower-1.jpg" alt="Los futuros papás frente a la decoración del baby shower" loading="lazy"></span></button><button class="ev" data-f="eventos/baby-shower-2" data-t="Baby shower, octubre de 2026"><span class="foto"><img src="fotos/eventos/baby-shower-2.jpg" alt="La mesa con la torta y los dulces del baby shower" loading="lazy"></span></button><button class="ev" data-f="eventos/baby-shower-3" data-t="Baby shower, octubre de 2026"><span class="foto"><img src="fotos/eventos/baby-shower-3.jpg" alt="La pareja abrazada en el baby shower" loading="lazy"></span></button><button class="ev" data-f="eventos/baby-shower-4" data-t="Baby shower, octubre de 2026"><span class="foto"><img src="fotos/eventos/baby-shower-4.jpg" alt="Familia posando junto a los globos" loading="lazy"></span></button></div>
+        <p class="mano nota-ev">un baby shower de octubre</p>
+      </div>
+    </div>
+    <div class="colegios aparece">
+      <div class="contenedor">
+        <div class="cinta-cabeza">
+          <span class="etiqueta">Colegios con los que trabajo</span>
+          <div class="cinta-flechas" hidden>
+            <button type="button" class="carrusel-flecha ant" aria-label="Mover los colegios: ver los anteriores"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" class="carrusel-flecha sig" aria-label="Mover los colegios: ver los siguientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="cinta" role="region" aria-label="Colegios con los que trabajo: Escuela de Administración y Comercio, Colegio Alta Cumbre, Colegio El Boldo, Escuela Cataluña, Colegio Hispano Chileno El Pilar, Escuela España, Colegio INITEC, Instituto Inglés, Politécnico Juan Terrier Dailly, Colegio Manuel Larraín Errázuriz, Liceo Fernando Lazcano, Colegio Nuestra Señora del Carmen, Tecnológico Nuevo Horizonte, Centro Educativo Peumayen, Liceo Politécnico Curicó, CFT San Agustín, Colegio Politécnico San José, Instituto Santa Marta, Colegio Santo Tomás, Santo Tomás, educación superior, Liceo Simón Bolívar, Universidad Católica del Maule, Colegio Uruguay">
+        <ul class="cinta-riel"><li class="cinta-grupo"><ul><li><span class="circulo"><img src="img/colegios/administracion-y-comercio.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Escuela de Administración y Comercio</span></li><li><span class="circulo"><img src="img/colegios/alta-cumbre.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Colegio Alta Cumbre</span></li><li><span class="circulo"><img src="img/colegios/el-boldo.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Colegio El Boldo</span></li><li><span class="circulo sin-insignia" data-colegio="cataluna">EC</span><span class="nombre">Escuela Cataluña</span></li><li><span class="circulo"><img src="img/colegios/el-pilar.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Colegio Hispano Chileno El Pilar</span></li><li><span class="circulo"><img src="img/colegios/espana.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Escuela España</span></li><li><span class="circulo"><img src="img/colegios/initec.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Colegio INITEC</span></li><li><span class="circulo"><img src="img/colegios/instituto-ingles.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Instituto Inglés</span></li><li><span class="circulo"><img src="img/colegios/juan-terrier.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Politécnico Juan Terrier Dailly</span></li><li><span class="circulo sin-insignia" data-colegio="manuel-larrain">MLE</span><span class="nombre">Colegio Manuel Larraín Errázuriz</span></li><li><span class="circulo"><img src="img/colegios/fernando-lazcano.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Liceo Fernando Lazcano</span></li><li><span class="circulo"><img src="img/colegios/nuestra-senora-del-carmen.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Colegio Nuestra Señora del Carmen</span></li><li><span class="circulo"><img src="img/colegios/nuevo-horizonte.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Tecnológico Nuevo Horizonte</span></li><li><span class="circulo"><img src="img/colegios/peumayen.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Centro Educativo Peumayen</span></li><li><span class="circulo"><img src="img/colegios/politecnico-curico.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Liceo Politécnico Curicó</span></li><li><span class="circulo sin-insignia" data-colegio="san-agustin">SA</span><span class="nombre">CFT San Agustín</span></li><li><span class="circulo"><img src="img/colegios/san-jose.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Colegio Politécnico San José</span></li><li><span class="circulo"><img src="img/colegios/santa-marta.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Instituto Santa Marta</span></li><li><span class="circulo"><img src="img/colegios/santo-tomas.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Colegio Santo Tomás</span></li><li><span class="circulo sin-insignia" data-colegio="santo-tomas-superior">ST</span><span class="nombre">Santo Tomás, educación superior</span></li><li><span class="circulo"><img src="img/colegios/simon-bolivar.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Liceo Simón Bolívar</span></li><li><span class="circulo sin-insignia" data-colegio="ucm">UCM</span><span class="nombre">Universidad Católica del Maule</span></li><li><span class="circulo"><img src="img/colegios/uruguay.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Colegio Uruguay</span></li></ul></li><li class="cinta-grupo" aria-hidden="true"><ul><li><span class="circulo"><img src="img/colegios/administracion-y-comercio.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Escuela de Administración y Comercio</span></li><li><span class="circulo"><img src="img/colegios/alta-cumbre.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Colegio Alta Cumbre</span></li><li><span class="circulo"><img src="img/colegios/el-boldo.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Colegio El Boldo</span></li><li><span class="circulo sin-insignia" data-colegio="cataluna">EC</span><span class="nombre">Escuela Cataluña</span></li><li><span class="circulo"><img src="img/colegios/el-pilar.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Colegio Hispano Chileno El Pilar</span></li><li><span class="circulo"><img src="img/colegios/espana.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Escuela España</span></li><li><span class="circulo"><img src="img/colegios/initec.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Colegio INITEC</span></li><li><span class="circulo"><img src="img/colegios/instituto-ingles.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Instituto Inglés</span></li><li><span class="circulo"><img src="img/colegios/juan-terrier.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Politécnico Juan Terrier Dailly</span></li><li><span class="circulo sin-insignia" data-colegio="manuel-larrain">MLE</span><span class="nombre">Colegio Manuel Larraín Errázuriz</span></li><li><span class="circulo"><img src="img/colegios/fernando-lazcano.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Liceo Fernando Lazcano</span></li><li><span class="circulo"><img src="img/colegios/nuestra-senora-del-carmen.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Colegio Nuestra Señora del Carmen</span></li><li><span class="circulo"><img src="img/colegios/nuevo-horizonte.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Tecnológico Nuevo Horizonte</span></li><li><span class="circulo"><img src="img/colegios/peumayen.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Centro Educativo Peumayen</span></li><li><span class="circulo"><img src="img/colegios/politecnico-curico.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Liceo Politécnico Curicó</span></li><li><span class="circulo sin-insignia" data-colegio="san-agustin">SA</span><span class="nombre">CFT San Agustín</span></li><li><span class="circulo"><img src="img/colegios/san-jose.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Colegio Politécnico San José</span></li><li><span class="circulo"><img src="img/colegios/santa-marta.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Instituto Santa Marta</span></li><li><span class="circulo"><img src="img/colegios/santo-tomas.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Colegio Santo Tomás</span></li><li><span class="circulo sin-insignia" data-colegio="santo-tomas-superior">ST</span><span class="nombre">Santo Tomás, educación superior</span></li><li><span class="circulo"><img src="img/colegios/simon-bolivar.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Liceo Simón Bolívar</span></li><li><span class="circulo sin-insignia" data-colegio="ucm">UCM</span><span class="nombre">Universidad Católica del Maule</span></li><li><span class="circulo"><img src="img/colegios/uruguay.jpg" alt="" width="320" height="320" loading="lazy"></span><span class="nombre">Colegio Uruguay</span></li></ul></li></ul>
+      </div>
+      <!-- Al tocar una insignia, aquí se abren sus fotos en cuadritos (js/colegios.js) -->
+      <div class="contenedor"><div class="fotos-colegio" id="fotos-colegio" tabindex="-1" hidden></div></div>
+    </div>
+  </section>
+
+  <!-- 10 · CONTACTO -->
   <section class="seccion contacto" id="contacto">
     <div class="contenedor aparece">
       <span class="etiqueta">Contacto</span>
@@ -204,10 +299,11 @@
     <div class="contenedor"><span>© <span data-anio>2026</span> Víctor Silva · Diseño · Fotografía</span><span>Curicó, Chile</span></div>
   </footer>
 
-  <script src="js/datos.js"></script>
-  <script src="js/grupos.js?v=2"></script>
-  <script src="js/comun.js?v=7"></script>
+  <script src="js/datos.js?v=4"></script>
+  <script src="js/grupos.js?v=4"></script>
+  <script src="js/colegios.js?v=4"></script>
+  <script src="js/comun.js?v=15"></script>
   <script src="js/intro.js?v=3"></script>
-  <script src="js/cuadros.js?v=3g"></script>
+  <script src="js/cuadros.js?v=5"></script>
 </body>
 </html>

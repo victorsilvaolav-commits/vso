@@ -16,7 +16,8 @@
     const desp = cab.querySelector('.desplegar');
     const btn = desp.querySelector('button');
     if (catActual) desp.classList.add('activo');
-    btn.addEventListener('click', (e) => { e.stopPropagation(); const a = desp.classList.toggle('abierto'); btn.setAttribute('aria-expanded', a); });
+    btn.addEventListener('click', (e) => { e.stopPropagation(); const conMouse = e.detail > 0 && innerWidth > 760 && matchMedia('(hover: hover)').matches; desp.classList.toggle('abierto', conMouse || !desp.classList.contains('abierto')); });
+    new MutationObserver(() => btn.setAttribute('aria-expanded', desp.classList.contains('abierto'))).observe(desp, { attributes: true, attributeFilter: ['class'] });
     if (matchMedia('(hover: hover)').matches) {
       desp.addEventListener('mouseenter', () => { if (innerWidth > 760) desp.classList.add('abierto'); });
       desp.addEventListener('mouseleave', () => { if (innerWidth > 760) desp.classList.remove('abierto'); });
@@ -24,7 +25,7 @@
     document.addEventListener('click', (e) => { if (!desp.contains(e.target)) desp.classList.remove('abierto'); });
     const bm = cab.querySelector('.boton-menu');
     bm.addEventListener('click', () => { const a = document.body.classList.toggle('menu-abierto'); bm.setAttribute('aria-expanded', a); });
-    cab.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => document.body.classList.remove('menu-abierto')));
+    cab.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => { document.body.classList.remove('menu-abierto'); bm.setAttribute('aria-expanded', false); }));
 
     // En la portada, el encabezado aparece al pasar la intro
     const intro = document.querySelector('.intro');
@@ -56,6 +57,7 @@
     let toque = null;
     const empezar = (e) => { arrastrando = true; manual = true; toque = null; try { el.setPointerCapture(e.pointerId); } catch (_) {} desdeX(e.clientX); };
     el.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;   // el clic derecho no arrastra
       if (e.pointerType === 'touch') toque = { x: e.clientX, y: e.clientY };
       else empezar(e);
     });
@@ -166,6 +168,7 @@
     addEventListener('pointerup', () => {
       if (x0 === null) return;
       x0 = null;
+      setTimeout(() => { movido = false; }, 0);   // el clic del arrastre llega antes; después ya no cuenta
       if (movido) {
         // al soltar, se acomoda en la foto más cercana
         const s = riel.scrollLeft; riel.classList.remove('arrastrando'); riel.scrollLeft = s;
@@ -179,6 +182,135 @@
     }));
   }
 
+  /* ---------- Cinta de colegios (Experiencia) ---------- */
+  // Se mueve sola, y además se maneja: arrastrando con el clic (o el dedo) o con las flechas.
+  // La rueda del mouse no la mueve ni se traba en ella: sigue bajando la página.
+  const cinta = document.querySelector('.cinta');
+  if (cinta) {
+    const rielC = cinta.querySelector('.cinta-riel'), grupoC = cinta.querySelector('.cinta-grupo');
+    const flechasC = document.querySelector('.cinta-flechas');
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)');
+    let ancho = 0, x = 0, vel = 0, destino = null, toma = null, encima = false, foco = false, visible = false, antes = 0;
+    cinta.classList.add('manejable'); flechasC.hidden = false;
+    // Los colegios con fotos (js/colegios.js) se pueden tocar: su insignia pasa a ser un botón
+    cinta.querySelectorAll('.cinta-grupo ul li').forEach(li => {
+      const img = li.querySelector('img'), id = img ? img.getAttribute('src').replace(/^.*\/|\.jpg$/g, '') : li.querySelector('.circulo').dataset.colegio;
+      const n = ((window.COLEGIOS || {})[id] || []).length;
+      if (!n) return;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'ver-colegio'; b.dataset.colegio = id;
+      b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'fotos-colegio');
+      b.append(...li.childNodes);
+      b.insertAdjacentHTML('beforeend', `<span class="mano ver-fotos">ver ${n === 1 ? 'la foto' : n + ' fotos'}</span>`);
+      if (li.closest('[aria-hidden]')) b.tabIndex = -1;
+      li.append(b);
+    });
+    let arrastro = false;
+    cinta.addEventListener('click', (e) => {
+      const b = e.target.closest('.ver-colegio');
+      if (arrastro) { arrastro = false; return; }   // fue un arrastre, no un clic
+      if (b) b.getAttribute('aria-expanded') === 'true' ? cerrarFotos() : abrirFotos(b);
+    });
+    // Fotos del colegio elegido: se abren en cuadritos bajo la cinta, y cada cuadrito se abre en grande
+    const panel = document.querySelector('.fotos-colegio');
+    let elegido = null;
+    const marcar = (id) => cinta.querySelectorAll('.ver-colegio').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.colegio === id)));
+    function abrirFotos(b) {
+      const fotosC = window.COLEGIOS[b.dataset.colegio], nombre = b.querySelector('.nombre').textContent;
+      elegido = b; marcar(b.dataset.colegio);
+      panel.innerHTML = `
+        <div class="fotos-colegio-cabeza">
+          <h3>${nombre}</h3><span>${fotosC.length} ${fotosC.length === 1 ? 'foto' : 'fotos'}</span>
+          <button type="button" class="cerrar-fotos">Cerrar</button>
+        </div>
+        <div class="cuadritos">${fotosC.map((f, k) => `<button type="button" class="ev" data-k="${k}" aria-label="Ver en grande la foto ${k + 1}: ${f.t}"><span class="foto"><img src="fotos/${f.f.replace(/([^/]+)$/, 'mini/$1')}.jpg" alt="" loading="lazy"></span></button>`).join('')}</div>`;
+      panel.hidden = false;
+      panel.focus({ preventScroll: true });
+      // si los cuadritos quedan fuera de la pantalla, la página baja hasta que se vean junto con la cinta
+      if (panel.getBoundingClientRect().top > innerHeight * .45) document.querySelector('.colegios').scrollIntoView({ block: 'start' });
+    }
+    function cerrarFotos() {
+      panel.hidden = true; panel.innerHTML = ''; marcar(null);
+      if (elegido) elegido.focus({ preventScroll: true });
+    }
+    panel.addEventListener('click', (e) => {
+      if (e.target.closest('.cerrar-fotos')) return cerrarFotos();
+      const q = e.target.closest('[data-k]');
+      if (q) abrirVisor(window.COLEGIOS[elegido.dataset.colegio], +q.dataset.k);
+    });
+    // Con el teclado: la cinta se corre para que la insignia elegida quede a la vista
+    cinta.addEventListener('focusin', (e) => {
+      cinta.scrollLeft = 0;
+      if (!e.target.matches('.ver-colegio:focus-visible') || toma) return;
+      vel = 0; destino = Math.min(0, 60 - (e.target.getBoundingClientRect().left - rielC.getBoundingClientRect().left));
+      foco = true;
+    });
+    cinta.addEventListener('focusout', () => { foco = false; });
+    const medir = () => {
+      ancho = grupoC.offsetWidth;
+      // en pantallas muy anchas hacen falta más copias para que nunca quede un hueco
+      while (ancho && rielC.children.length < 8 && ancho * (rielC.children.length - 1) < cinta.clientWidth) rielC.append(rielC.lastElementChild.cloneNode(true));
+    };
+    const poner = () => {
+      if (!ancho) return;
+      const v = Math.floor(x / ancho) + 1;   // x siempre queda entre -ancho y 0: la vuelta no se nota
+      if (v) { x -= v * ancho; if (destino !== null) destino -= v * ancho; if (toma) toma.x -= v * ancho; }
+      rielC.style.transform = `translate3d(${x}px,0,0)`;
+    };
+    const cuadro = (t) => {
+      if (!visible) return;
+      const dt = Math.min(50, t - antes) / 1000; antes = t;
+      if (!toma) {
+        if (destino !== null) {
+          x += (destino - x) * (quieto.matches ? 1 : 1 - Math.exp(-9 * dt));
+          if (Math.abs(destino - x) < .5) { x = destino; destino = null; }
+        } else if (Math.abs(vel) > 12 && !quieto.matches) { x += vel * dt; vel *= Math.exp(-3.5 * dt); }   // sigue un poco al soltarla
+        else if (!encima && !foco && !quieto.matches) x -= ancho / 107 * dt;
+        poner();
+      }
+      requestAnimationFrame(cuadro);
+    };
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting === visible) return;
+      visible = e.isIntersecting;
+      if (visible) { medir(); antes = performance.now(); requestAnimationFrame(cuadro); }
+    }).observe(cinta);
+    addEventListener('resize', medir);
+    cinta.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') encima = true; });
+    cinta.addEventListener('pointerleave', () => { encima = false; });
+    cinta.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      toma = { id: e.pointerId, px: e.clientX, x, ux: e.clientX, ut: e.timeStamp };
+      vel = 0; destino = null; arrastro = false;
+    });
+    cinta.addEventListener('pointermove', (e) => {
+      if (!toma || e.pointerId !== toma.id) return;
+      if (e.buttons === 0) return soltar(e);   // soltó fuera de la cinta: no sigue al mouse
+      if (!arrastro) {
+        if (Math.abs(e.clientX - toma.px) < 6) return;
+        arrastro = true; cinta.setPointerCapture(e.pointerId); cinta.classList.add('arrastrando');
+      }
+      const dt = (e.timeStamp - toma.ut) / 1000;
+      if (dt > 0) { vel = .6 * (e.clientX - toma.ux) / dt + .4 * vel; toma.ux = e.clientX; toma.ut = e.timeStamp; }
+      x = toma.x + e.clientX - toma.px; poner();
+    });
+    const soltar = (e) => {
+      if (!toma || e.pointerId !== toma.id) return;
+      if (e.timeStamp - toma.ut > 90) vel = 0;   // la dejó quieta antes de soltarla
+      vel = Math.max(-1200, Math.min(1200, vel));
+      toma = null; cinta.classList.remove('arrastrando');
+      setTimeout(() => { arrastro = false; }, 0);
+    };
+    cinta.addEventListener('pointerup', soltar);
+    cinta.addEventListener('pointercancel', soltar);
+    const pasoC = (s) => {
+      const li = grupoC.querySelector('ul li'), w = li.offsetWidth + parseFloat(getComputedStyle(li).marginRight);
+      vel = 0; destino = (destino === null ? x : destino) + s * w * Math.max(1, Math.min(4, Math.floor(cinta.clientWidth / w) - 1));
+    };
+    flechasC.querySelector('.ant').addEventListener('click', () => pasoC(1));
+    flechasC.querySelector('.sig').addEventListener('click', () => pasoC(-1));
+  }
+
   /* ---------- Página de categoría ---------- */
   if (document.body.dataset.pagina === 'categoria') {
     const i = Math.max(0, P.findIndex(x => x.id === catActual));
@@ -190,7 +322,7 @@
       ${port ? `<div class="fondo" style="background-image:url('${foto(port)}')"></div>` : ''}
       <div class="contenedor">
         <div>
-          <span class="etiqueta">Portafolio · ${String(i + 1).padStart(2, '0')}</span>
+          <span class="etiqueta">Proyectos · ${String(i + 1).padStart(2, '0')}</span>
           <h1>${c.titulo}</h1>
           <p>${c.bajada}</p>
           ${c.fotos.length ? `<a class="boton" href="#galeria">Ver galería ${flecha}</a>` : ''}
@@ -199,6 +331,19 @@
       </div>`;
     const gal = document.querySelector('#galeria .contenedor');
     let html = '';
+    // Fundamento del proyecto (js/fundamentos.js): el porqué y una ficha corta, antes de las fotos
+    const fu = (window.FUNDAMENTOS || {})[c.id];
+    if (fu) html += `
+      <div class="fundamento aparece">
+        <div>
+          <span class="etiqueta">Sobre este proyecto</span>
+          <p class="mano nota-fundamento">por qué lo hice</p>
+        </div>
+        <div>
+          <p>${fu.texto}</p>
+          ${fu.ficha && fu.ficha.length ? `<dl class="ficha">${fu.ficha.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>` : ''}
+        </div>
+      </div>`;
     if (c.comparar) html += `
       <div class="bloque-comparar aparece">
         <div>
@@ -235,7 +380,7 @@
         </div>
       </div>`;
     // Fotos combinadas (js/grupos.js): las parecidas van juntas en un montón; al tocarlo se abren todas
-    const grupos = ((window.GRUPOS || {})[c.id] || []).map(g => ({ titulo: g.titulo, fotos: g.fotos.map(n => ({ f: `${c.id}/${n}`, t: g.titulo })) }));
+    const grupos = ((window.GRUPOS || {})[c.id] || []).map(g => ({ titulo: g.titulo, detalle: g.detalle, fotos: g.fotos.map(n => ({ f: `${c.id}/${n}`, t: g.titulo })) }));
     const enGrupo = new Set(grupos.flatMap(g => g.fotos.map(f => f.f)));
     const sueltas = c.fotos.filter(f => !enGrupo.has(f.f));
     if (grupos.length) html += `
@@ -244,7 +389,7 @@
           <button data-g="${n}" aria-label="${g.titulo}: ver las ${g.fotos.length} fotos">
             <span class="pila">${g.fotos.slice(0, 3).map((f, j) => `<img class="capa-${j}" src="${foto(f.f)}" alt="" loading="lazy">`).reverse().join('')}</span>
           </button>
-          <figcaption><b>${g.titulo}</b><span>${g.fotos.length} ${g.fotos.length === 1 ? 'foto' : 'fotos'}</span></figcaption>
+          <figcaption><b>${g.titulo}</b>${g.detalle ? `<span class="detalle">${g.detalle}</span>` : ''}<span>${g.fotos.length} ${g.fotos.length === 1 ? 'foto' : 'fotos'}</span></figcaption>
         </figure>`).join('')}
       </div>`;
     const figura = (f, k) => `
@@ -288,7 +433,9 @@
     vis.querySelector('.sig').onclick = () => mover(1);
     vis.querySelector('.centro').addEventListener('click', (e) => { if (e.target.classList.contains('centro')) cerrarVisor(); });
     let x0 = null;
-    vis.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    // Con dos dedos (zoom) o con la pantalla acercada, mover el dedo es para mirar: no cambia de foto
+    const acercada = () => !!window.visualViewport && visualViewport.scale > 1.01;
+    vis.addEventListener('touchstart', (e) => { x0 = e.touches.length === 1 && !acercada() ? e.touches[0].clientX : null; }, { passive: true });
     vis.addEventListener('touchend', (e) => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 50) mover(d < 0 ? 1 : -1); x0 = null; });
     document.addEventListener('keydown', (e) => {
       if (!vis.classList.contains('abierto')) return;
@@ -313,6 +460,13 @@
   }
   function cerrarVisor() { vis.classList.remove('abierto'); document.body.style.overflow = ''; if (ultimoFoco) ultimoFoco.focus(); }
   function mover(d) { kV = (kV + d + fotosV.length) % fotosV.length; pintar(); }
+
+  /* ---------- Grupos de fotos sueltas que se abren en grande (Experiencia: fotos de eventos) ---------- */
+  document.querySelectorAll('[data-galeria]').forEach(g => {
+    const bs = [...g.querySelectorAll('[data-f]')];
+    const lista = bs.map(b => ({ f: b.dataset.f, t: b.dataset.t || '' }));
+    bs.forEach((b, k) => b.addEventListener('click', () => abrirVisor(lista, k)));
+  });
 
   document.querySelectorAll('.aparece').forEach(observar);
   const anio = document.querySelector('[data-anio]'); if (anio) anio.textContent = new Date().getFullYear();
