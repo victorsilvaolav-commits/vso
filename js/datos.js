@@ -98,6 +98,26 @@ window.PORTAFOLIO = [
     "t": ""
    },
    {
+    "f": "cuadros-de-generacion/09-licenciatura-horizontal",
+    "t": ""
+   },
+   {
+    "f": "cuadros-de-generacion/10-graduacion-vertical",
+    "t": ""
+   },
+   {
+    "f": "cuadros-de-generacion/11-graduacion-horizontal",
+    "t": ""
+   },
+   {
+    "f": "cuadros-de-generacion/12-kinder-20x30",
+    "t": ""
+   },
+   {
+    "f": "cuadros-de-generacion/13-sexto-basico",
+    "t": ""
+   },
+   {
     "f": "cuadros-de-generacion/02-cuarto-medio-politecnico",
     "t": ""
    },

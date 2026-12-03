@@ -173,27 +173,31 @@
   </section>
 
   <!-- 7 · CUADROS DE GENERACIÓN: diseño gráfico. El cuadro 3D es el modelo real del marco de pino (Blender),
-       con los diseños 2026 dentro, y una línea de tiempo. Imágenes: herramientas web v2/armar_cuadros.py · js/cuadros.js -->
+       con los diseños 2026 dentro, y una línea de tiempo. Imágenes: fotos/cuadro3d/vso · js/cuadros.js -->
   <section class="seccion clara cuadros" id="cuadros">
     <div class="contenedor cuadros-grid">
       <div class="aparece">
         <span class="etiqueta">Diseño gráfico</span>
         <h2 class="titulo-seccion">Cuadros de<br><span class="subrayar">generación<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11C60 17 130 3 197 10"/></svg></span></h2>
-        <p class="texto-suave">Para Silva Fotografías diseño los cuadros de curso y de licenciatura. Cada uno lleva el retrato del alumno, la foto del curso y la lista de todos sus compañeros, pensado para que quede colgado en la casa por muchos años.</p>
+        <p class="texto-suave">Para Silva Fotografías diseño los cuadros de curso y de licenciatura. Cada uno lleva el retrato del alumno, la foto del curso y la lista de todos sus compañeros, y se entrega en un marco de pino. Elige un diseño para verlo enmarcado.</p>
         <div class="cuadros-miniaturas" role="group" aria-label="Elige un diseño para verlo en el cuadro">
-          <button type="button" aria-pressed="true" data-n="1" aria-label="Cuarto medio, Atención de Párvulos"><img src="img/cuadros/3d/mini-1.jpg" alt="" width="80" height="128"></button>
-          <button type="button" aria-pressed="false" data-n="2" aria-label="Cuarto medio, técnico-profesional"><img src="img/cuadros/3d/mini-2.jpg" alt="" width="80" height="128"></button>
-          <button type="button" aria-pressed="false" data-n="3" aria-label="Cuarto medio, científico-humanista"><img src="img/cuadros/3d/mini-3.jpg" alt="" width="80" height="128"></button>
+          <button type="button" aria-pressed="true" data-cuadro="vertical" data-diseno="cuarto-medio" data-nombre="Cuarto medio" data-medida="Vertical, marco de 36 × 50 cm" aria-label="Cuarto medio. Vertical, marco de 36 × 50 cm"><img src="img/cuadros/3d/mini-cuarto-medio.jpg" alt="" width="100" height="160"></button>
+          <button type="button" aria-pressed="false" data-cuadro="horizontal" data-diseno="licenciatura-horizontal" data-nombre="Mi licenciatura" data-medida="Horizontal, marco de 50 × 36 cm" aria-label="Mi licenciatura. Horizontal, marco de 50 × 36 cm"><img src="img/cuadros/3d/mini-licenciatura-horizontal.jpg" alt="" width="256" height="160"></button>
+          <button type="button" aria-pressed="false" data-cuadro="vertical" data-diseno="octavo-vertical" data-nombre="Recuerdo de mi graduación" data-medida="Vertical, marco de 36 × 50 cm" aria-label="Recuerdo de mi graduación. Vertical, marco de 36 × 50 cm"><img src="img/cuadros/3d/mini-octavo-vertical.jpg" alt="" width="100" height="160"></button>
+          <button type="button" aria-pressed="false" data-cuadro="horizontal" data-diseno="octavo-horizontal" data-nombre="Recuerdo de mi graduación" data-medida="Horizontal, marco de 50 × 36 cm" aria-label="Recuerdo de mi graduación. Horizontal, marco de 50 × 36 cm"><img src="img/cuadros/3d/mini-octavo-horizontal.jpg" alt="" width="256" height="160"></button>
+          <button type="button" aria-pressed="false" data-cuadro="20x30" data-diseno="kinder-20x30" data-nombre="Kínder" data-medida="Vertical, 20 × 30 cm, al porte del marco" aria-label="Kínder. Vertical, 20 × 30 cm, al porte del marco"><img src="img/cuadros/3d/mini-kinder-20x30.jpg" alt="" width="107" height="160"></button>
+          <button type="button" aria-pressed="false" data-cuadro="vertical" data-diseno="sexto-vertical" data-nombre="Sexto básico" data-medida="Vertical, marco de 36 × 50 cm" aria-label="Sexto básico. Vertical, marco de 36 × 50 cm"><img src="img/cuadros/3d/mini-sexto-vertical.jpg" alt="" width="100" height="160"></button>
         </div>
+        <p class="cuadro-detalle" id="cuadroDetalle" aria-live="polite"><b>Cuarto medio</b><span>Vertical, marco de 36 × 50 cm</span></p>
         <a class="boton" href="categoria.html?c=cuadros-de-generacion">Ver todos los cuadros <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
       </div>
       <div class="cuadro3d-escena aparece">
-        <!-- Modelo de Blender del marco de pino de 36 × 50 (img/cuadros/3d/cuadro.glb). El visor se carga al acercarse. -->
-        <model-viewer id="cuadro3d" src="img/cuadros/3d/cuadro.glb" alt="Cuadro de generación en marco de pino de 36 × 50, en 3D"
+        <!-- Modelos de Blender del marco de pino (img/cuadros/3d/cuadro-*.glb). js/cuadros.js pone el src al acercarse. -->
+        <model-viewer id="cuadro3d" alt="Cuadro de generación en marco de pino de 36 × 50, en 3D"
           camera-controls touch-action="pan-y" disable-zoom disable-pan interaction-prompt="none"
           camera-orbit="-24deg 86deg 1.42m" min-camera-orbit="-62deg 58deg auto" max-camera-orbit="62deg 112deg auto"
           field-of-view="24deg" tone-mapping="neutral" shadow-intensity="0" loading="lazy">
-          <img slot="poster" class="poster" src="img/cuadros/3d/poster.webp" width="880" height="1100" alt="Cuadro de generación en marco de pino de 36 × 50">
+          <img slot="poster" class="poster" src="img/cuadros/3d/poster.webp?v=4" width="880" height="1100" alt="Cuadro de generación en marco de pino de 36 × 50">
         </model-viewer>
         <p class="mano nota-cuadro">arrástralo para girarlo</p>
       </div>
@@ -299,11 +303,11 @@
     <div class="contenedor"><span>© <span data-anio>2026</span> Víctor Silva · Diseño · Fotografía</span><span>Curicó, Chile</span></div>
   </footer>
 
-  <script src="js/datos.js?v=4"></script>
+  <script src="js/datos.js?v=5"></script>
   <script src="js/grupos.js?v=4"></script>
   <script src="js/colegios.js?v=4"></script>
   <script src="js/comun.js?v=15"></script>
   <script src="js/intro.js?v=3"></script>
-  <script src="js/cuadros.js?v=5"></script>
+  <script src="js/cuadros.js?v=6"></script>
 </body>
 </html>
