@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Este soy yo · Víctor Silva</title>
+  <meta name="description" content="Víctor Silva, diseñador gráfico profesional y fotógrafo de Curicó: qué hago, con qué programas y con qué equipo.">
+  <meta name="theme-color" content="#1A2129">
+  <link rel="icon" href="img/vso-oficial-simbolo-oscuro.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css?v=27">
+</head>
+<body data-pagina="sobre-mi">
+
+  <!-- El menú y el pie con el contacto son los mismos en todas las páginas: se arman en js/comun.js -->
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="marca" href="index.html" aria-label="Víctor Silva, inicio"><img src="img/vso-simbolo.svg" alt=""><span>Víctor Silva</span></a>
+      <button class="boton-menu" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+      <nav class="menu" aria-label="Principal"></nav>
+    </div>
+  </header>
+
+  <main>
+  <section class="cabeza-pagina">
+    <div class="contenedor">
+      <nav class="hermanas" aria-label="Sobre mí"><a href="sobre-mi.html" aria-current="page">Este soy yo</a><a href="por-que-elegirme.html">¿Por qué elegirme?</a><a href="mi-historia.html">Mi historia</a></nav>
+      <h1>Este soy yo</h1>
+      <p>Diseñador gráfico profesional y fotógrafo. Trabajo en Curicó.</p>
+    </div>
+  </section>
+
+  <section class="seccion clara sobre">
+    <div class="contenedor">
+      <figure class="retrato aparece"><span class="arco"><img src="fotos/05-cara-en-cortes.jpg" alt="Fotomontaje de Víctor Silva: su cara en cuatro cortes"></span></figure>
+      <div class="aparece">
+        <p>Soy <strong>Víctor Silva</strong>, diseñador gráfico profesional. Mi familia tiene Silva Fotografías en Curicó desde 1974, así que crecí entre cámaras, fotos de curso y cuadros de fin de año. El diseño me vino de herencia.</p>
+        <div class="datos">
+          <div><b>Fotografía</b><span>Nocturna, macro, calle, eventos y matrimonios</span></div>
+          <div><b>Diseño</b><span>Identidad y composición</span></div>
+          <div><b>Edición</b><span>Fotomontaje y retoque</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion herramientas" id="herramientas">
+    <div class="contenedor">
+      <div class="cabecera-seccion aparece">
+        <div>
+          <span class="etiqueta">Herramientas y tecnología</span>
+          <h2 class="titulo-seccion">Con qué <span class="subrayar">trabajo<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11C60 17 130 3 197 10"/></svg></span></h2>
+        </div>
+        <p class="texto-suave">Los programas y el equipo que uso todos los días, en mis proyectos y en los eventos de Silva Fotografías.</p>
+      </div>
+      <div class="herr-grid">
+        <div class="aparece">
+          <h3 class="herr-titulo">Programas</h3>
+          <ul class="programas">
+            <li><span class="sigla">Ps</span><b>Photoshop</b><span>Retoque y fotomontaje</span></li>
+            <li><span class="sigla">Lr</span><b>Lightroom</b><span>La luz y el color de mis fotos</span></li>
+            <li><span class="sigla">Ai</span><b>Illustrator</b><span>Logos y piezas vectoriales, como mi marca VSO</span></li>
+            <li><span class="sigla">Pr</span><b>Premiere Pro</b><span>Edición de video</span></li>
+            <li><span class="sigla">Cc</span><b>CapCut</b><span>Videos cortos para redes</span></li>
+            <li><span class="sigla">Bl</span><b>Blender</b><span>3D, como el cuadro que gira en el inicio</span></li>
+          </ul>
+        </div>
+        <div class="aparece">
+          <h3 class="herr-titulo">Equipo</h3>
+          <!-- Fotos del equipo (D:\respaldo\chino\fotos\Empresa CHINO: IMG_7338, DSCN0150, IMG_7306) -->
+          <div class="equipo-fotos" data-galeria>
+            <figure><button class="ev" data-f="equipo/canon-80d" data-t="Mi Canon EOS 80D"><span class="foto"><img src="fotos/equipo/canon-80d.jpg" alt="Cámara Canon EOS 80D sobre una mesa de madera" loading="lazy"></span></button><figcaption class="mano">mi Canon 80D</figcaption></figure>
+            <figure><button class="ev" data-f="equipo/camaras" data-t="Las cámaras de los eventos"><span class="foto"><img src="fotos/equipo/camaras.jpg" alt="Tres cámaras con flash, una al lado de la otra" loading="lazy"></span></button><figcaption class="mano">las de apoyo</figcaption></figure>
+            <figure><button class="ev" data-f="equipo/luz" data-t="Foco con softbox"><span class="foto"><img src="fotos/equipo/luz.jpg" alt="Foco de estudio con un softbox octagonal plateado" loading="lazy"></span></button><figcaption class="mano">la luz</figcaption></figure>
+          </div>
+          <ul class="equipo">
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="4"/></svg><div><b>Canon EOS 80D</b><span>Mi cámara principal, para foto y para video en Full HD.</span></div></li>
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M6 9h3l1.5-2h4L16 9h3v9H6z"/><circle cx="12.5" cy="13.5" r="2.8"/><path d="M3 6v9"/></svg><div><b>Canon EOS 60D y Nikon D7500</b><span>Las cámaras de apoyo en los eventos.</span></div></li>
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.6"/></svg><div><b>Canon 18–135 mm y Nikkor 105 mm f/2</b><span>Uno sirve para todo el evento; el otro, para retratos con el fondo desenfocado.</span></div></li>
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14l-3 8H8z"/><path d="M12 12v6M8 21l4-3 4 3"/></svg><div><b>Dos focos de luz continua</b><span>Para retratos y fotos de curso con una luz pareja.</span></div></li>
+            <li><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="1.5"/><path d="M7 14h10v7H7z"/></svg><div><b>Impresoras DNP DS-RX1HS</b><span>Imprimimos en el mismo evento, con dos a cuatro impresoras a la vez.</span></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="pie-contacto" id="contacto"></footer>
+
+  <script src="js/datos.js?v=5"></script>
+  <script src="js/grupos.js?v=11"></script>
+  <script src="js/comun.js?v=25"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fotografía express · Víctor Silva</title>
+  <meta name="description" content="Fotografía express: fotos que se sacan, se ajustan y se imprimen en el mismo evento, en Curicó.">
+  <meta name="theme-color" content="#1A2129">
+  <link rel="icon" href="img/vso-oficial-simbolo-oscuro.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/estilo.css?v=27">
+</head>
+<body data-pagina="express">
+
+  <!-- El menú y el pie con el contacto son los mismos en todas las páginas: se arman en js/comun.js -->
+  <header class="encabezado">
+    <div class="contenedor">
+      <a class="marca" href="index.html" aria-label="Víctor Silva, inicio"><img src="img/vso-simbolo.svg" alt=""><span>Víctor Silva</span></a>
+      <button class="boton-menu" aria-label="Abrir menú" aria-expanded="false"><span></span></button>
+      <nav class="menu" aria-label="Principal"></nav>
+    </div>
+  </header>
+
+  <main>
+  <section class="cabeza-pagina">
+    <div class="contenedor">
+      <h1>Fotografía express</h1>
+      <p>Es la foto rápida: la sacamos, la ajustamos con VSO EX y la imprimimos en el mismo evento. La familia se va con su foto en la mano.</p>
+      <p>No lo hago solo: somos un equipo de trabajo que va a distintas ceremonias, cada uno en su parte.</p>
+    </div>
+  </section>
+
+  <section class="seccion clara">
+    <div class="contenedor">
+      <ol class="express-pasos aparece">
+        <li><h2>Saco la foto</h2><p>En la ceremonia o frente a un fondo, con luz continua para que la cara quede pareja.</p></li>
+        <li><h2>La ajusto</h2><p>VSO App corrige la luz, el color y la piel en el momento.</p></li>
+        <li><h2>La imprimo ahí mismo</h2><p>Llevamos de dos a cuatro impresoras fotográficas DNP DS-RX1 al evento.</p></li>
+        <li><h2>Te la llevas</h2><p>Sale impresa en 15 × 20, lista para la casa.</p></li>
+      </ol>
+      <p class="pasos-para">La hacemos en licenciaturas, titulaciones, investiduras, primeras comuniones, confirmaciones y bautizos.</p>
+      <div class="express-fotos aparece" data-galeria><button class="ev" data-f="colegios/ucm-05" data-t="Investidura · Universidad Católica del Maule"><span class="foto"><img src="fotos/colegios/ucm-05.jpg" alt="Dos personas abrazadas con un ramo de rosas" loading="lazy"></span></button><button class="ev" data-f="colegios/santo-tomas-superior-13" data-t="Investidura · Santo Tomás, educación superior"><span class="foto"><img src="fotos/colegios/santo-tomas-superior-13.jpg" alt="Retrato con la estola de investidura" loading="lazy"></span></button><button class="ev" data-f="colegios/simon-bolivar-10" data-t="Titulación 2026 · Liceo Simón Bolívar"><span class="foto"><img src="fotos/colegios/simon-bolivar-10.jpg" alt="Retrato de una titulada de pelo rojo" loading="lazy"></span></button><button class="ev" data-f="colegios/politecnico-curico-14" data-t="Titulación · Liceo Politécnico Curicó"><span class="foto"><img src="fotos/colegios/politecnico-curico-14.jpg" alt="Un titulado y su acompañante con globos" loading="lazy"></span></button><button class="ev" data-f="colegios/simon-bolivar-02" data-t="Titulación 2026 · Liceo Simón Bolívar"><span class="foto"><img src="fotos/colegios/simon-bolivar-02.jpg" alt="Entrega de un diploma en el escenario" loading="lazy"></span></button></div>
+    </div>
+  </section>
+  <!-- Equipo, impresoras y cómo queda una foto (antes / después con la misma foto, alineada) -->
+  <section class="seccion clara express-resultado">
+    <div class="contenedor express-dos">
+      <div class="aparece">
+        <h2 class="titulo-seccion">Así queda<br>una foto</h2>
+        <p class="texto-suave">A la izquierda, la foto como sale de la cámara. A la derecha, la misma foto terminada, con la luz y el color de VSO App y el diseño del evento. Elige un ejemplo y arrastra la línea para comparar.</p>
+        <h3>Somos un equipo</h3>
+        <p class="texto-suave">Trabajamos juntos en licenciaturas, titulaciones, investiduras, primeras comuniones, confirmaciones y bautizos. Mientras se sacan las fotos, en la mesa de impresión ya se están ajustando e imprimiendo las anteriores.</p>
+        <h3>Las impresoras DNP</h3>
+        <p class="texto-suave">Imprimimos en impresoras fotográficas DNP DS-RX1, las mismas que se usan en los estudios. Cada una entrega una foto de 15 × 20 en unos 13 segundos, y con varias funcionando a la vez la fila avanza rápido. Imprimen por sublimación, con una capa que protege la foto de las huellas y la humedad, y cada rollo alcanza para 350 fotos.</p>
+      </div>
+      <div class="express-ejemplos aparece">
+        <div class="express-elegir" role="group" aria-label="Elegir el ejemplo"><button type="button" aria-pressed="true" data-ver="0">Titulación · Politécnico</button><button type="button" aria-pressed="false" data-ver="1">Confirmación · San José</button></div>
+        <div class="express-comparar" data-antes="express/titulacion-antes" data-despues="express/titulacion-despues" data-titulo="Titulación cuartos medios, Liceo Bicentenario Politécnico" data-rotulo="Impresa"></div>
+        <div class="express-comparar" hidden data-antes="express/confirmacion-antes" data-despues="express/confirmacion-despues" data-titulo="Confirmación, Colegio Politécnico San José" data-rotulo="Impresa"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diseños de recuerdo: primera comunión, confirmación y los 20 × 30 de licenciatura (salían en Cuadros de graduación) -->
+  <section class="seccion clara express-recuerdos">
+    <div class="contenedor">
+      <h2 class="aparece">Recuerdos</h2>
+      <p class="texto-suave aparece">Cada ceremonia tiene su propio recuerdo: licenciaturas, titulaciones, primeras comuniones, confirmaciones y bautizos. Lo diseñamos con la foto del día, el nombre de la ceremonia y la insignia del colegio o de la parroquia, y se imprime en el mismo evento.</p>
+      <div class="express-fotos dos aparece" data-galeria><button class="ev" data-f="express/primera-comunion" data-t="Mi Primera Comunión · Parroquia de Rauco · 2026"><span class="foto"><img src="fotos/express/primera-comunion.jpg" alt="Recuerdo de primera comunión de la Parroquia de Rauco" loading="lazy"></span></button><button class="ev" data-f="express/confirmacion" data-t="Mi Confirmación · Colegio Politécnico San José · 2026"><span class="foto"><img src="fotos/express/confirmacion.jpg" alt="Recuerdo de confirmación del Colegio Politécnico San José, en rojo" loading="lazy"></span></button><button class="ev" data-f="cuadros-de-generacion/05-licenciatura-marco-azul" data-t="Recuerdo de mi licenciatura · Colegio Hispano Chileno El Pilar · generación 2026"><span class="foto"><img src="fotos/cuadros-de-generacion/05-licenciatura-marco-azul.jpg" alt="Recuerdo de licenciatura generación 2026 del Colegio El Pilar" loading="lazy"></span></button><button class="ev" data-f="cuadros-de-generacion/04-licenciatura-retrato" data-t="Recuerdo de mi licenciatura · Instituto Santa Marta · generación 2026"><span class="foto"><img src="fotos/cuadros-de-generacion/04-licenciatura-retrato.jpg" alt="Recuerdo de licenciatura generación 2026 del Instituto Santa Marta" loading="lazy"></span></button></div>
+    </div>
+  </section>
+
+  <!-- VSO EX: el programa que uso en la fotografía express (la luz y el color los hace VSO App: Desktop/fotos/rapidas/ajuste combinado) -->
+  <section class="seccion vso-ex" id="vso-ex">
+    <div class="contenedor">
+      <div class="aparece">
+        <h2>VSO EX, el programa detrás de la foto rápida</h2>
+        <p>En un evento no hay tiempo para revisar foto por foto. Por eso armé mi propio programa: recibe las fotos de la cámara y las deja listas para imprimir en 15 × 20.</p>
+        <ul class="vso-ex-lista">
+          <li><b>Luz y color</b>Los corrige VSO App, mi programa de ajuste, de forma automática: no voy retocando foto por foto. Deja caras claras, negros firmes y camisas blancas que no se ponen grises.</li>
+          <li><b>Piel y grano</b>Suaviza la piel sin perder detalle y quita el grano solo cuando la foto lo tiene.</li>
+          <li><b>La mejor toma</b>Avisa si alguien salió con los ojos cerrados o movido, y muestra las otras fotos de esa persona para elegir la mejor.</li>
+          <li><b>Rápido</b>Un lote de 40 fotos queda listo en unos 15 segundos, mientras la familia espera.</li>
+        </ul>
+        
+        <p><a href="ajustar.html">VSO App</a> también está en internet, gratis: ahí cualquiera puede mejorar sus fotos desde el navegador.</p>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="pie-contacto" id="contacto"></footer>
+
+  <script src="js/datos.js?v=5"></script>
+  <script src="js/grupos.js?v=11"></script>
+  <script src="js/comun.js?v=25"></script>
+</body>
+</html>

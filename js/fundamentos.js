@@ -29,10 +29,6 @@ window.FUNDAMENTOS = {
     texto: 'Para fotografiar el cielo hay que alejarse de las luces de la ciudad, dejar la cámara quieta en un trípode y abrir el obturador por varios segundos. La luna la fotografío en sus distintas fases, y también un eclipse. Hay que esperar una noche despejada y probar muchas veces hasta que resulta.',
     ficha: [['Técnica', 'Larga exposición con trípode']]
   },
-  'planta-y-agua': {
-    texto: 'Son gotas sobre una hoja, helechos mojados y otras cosas chicas que encuentro en Curicó. Tan de cerca el foco es muy fino: si me muevo un milímetro, la gota sale borrosa, así que hay que acercarse despacio y repetir la foto varias veces.',
-    ficha: [['Lugar', 'Curicó'], ['Técnica', 'Fotografía macro']]
-  },
   'animales': {
     texto: 'Abejas, arañas, gatos y aves: los animales que se me cruzan en el camino. Con ellos no se puede dirigir nada; hay que esperar en silencio a que se queden quietos un segundo. Esta sección está inspirada en la naturaleza curicana.',
     ficha: [['Lugar', 'Curicó']]
@@ -42,7 +38,7 @@ window.FUNDAMENTOS = {
     ficha: [['Viaje', 'Lucerna y cataratas del Rin, Suiza'], ['Año', '2024']]
   },
   'naturaleza': {
-    texto: 'Paisajes, árboles y la luz que va cambiando durante el día. En Iloca fotografié los pelícanos y un sol entre nubes iluminando la playa: para ese sol usé una velocidad muy rápida y el diafragma muy cerrado, así el cielo se oscurece y se ven los rayos sobre las nubes.',
-    ficha: [['Pelícanos y sol', 'Iloca, Región del Maule']]
+    texto: 'Paisajes, árboles y la luz que va cambiando durante el día. En Iloca fotografié los pelícanos y un sol entre nubes iluminando la playa: para ese sol usé una velocidad muy rápida y el diafragma muy cerrado, así el cielo se oscurece y se ven los rayos sobre las nubes. Las gotas, los helechos y las otras cosas chicas las encuentro en Curicó. Tan de cerca el foco es muy fino: si me muevo un milímetro, la gota sale borrosa, así que hay que acercarse despacio y repetir la foto varias veces.',
+    ficha: [['Pelícanos y sol', 'Iloca, Región del Maule'], ['Gotas y plantas', 'Curicó, fotografía macro']]
   }
 };

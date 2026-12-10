@@ -8,7 +8,7 @@
   if (!mv) return;
   const botones = [...document.querySelectorAll('.cuadros-miniaturas button')];
   const detalle = document.getElementById('cuadroDetalle');
-  const V = '?v=6';   // subirlo al regenerar modelos o impresiones
+  const V = '?v=7';   // subirlo al regenerar modelos o impresiones
   const CARPETA = 'img/cuadros/3d/';
 
   // Distancia de la cámara y diseño que ya viene dentro de cada modelo
