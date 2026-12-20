@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lista de páginas para los buscadores. Al agregar una página nueva o una categoría en js/datos.js, súmala aquí. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://vso.cl/</loc></url>
+  <url><loc>https://vso.cl/fotografias.html</loc></url>
+  <url><loc>https://vso.cl/sobre-mi.html</loc></url>
+  <url><loc>https://vso.cl/por-que-elegirme.html</loc></url>
+  <url><loc>https://vso.cl/mi-historia.html</loc></url>
+  <url><loc>https://vso.cl/fotografia-express.html</loc></url>
+  <url><loc>https://vso.cl/ajustar.html</loc></url>
+  <url><loc>https://vso.cl/categoria.html?c=matrimonios</loc></url>
+  <url><loc>https://vso.cl/categoria.html?c=fotomontajes</loc></url>
+  <url><loc>https://vso.cl/categoria.html?c=cuadros-de-generacion</loc></url>
+  <url><loc>https://vso.cl/categoria.html?c=conciertos</loc></url>
+  <url><loc>https://vso.cl/categoria.html?c=marchas</loc></url>
+  <url><loc>https://vso.cl/categoria.html?c=estrellas-y-luna</loc></url>
+  <url><loc>https://vso.cl/categoria.html?c=animales</loc></url>
+  <url><loc>https://vso.cl/categoria.html?c=ciudad-y-arquitectura</loc></url>
+  <url><loc>https://vso.cl/categoria.html?c=naturaleza</loc></url>
+</urlset>

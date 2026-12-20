@@ -74,7 +74,7 @@
     if (document.getElementById('mvScript')) return;
     const s = document.createElement('script');
     s.type = 'module'; s.id = 'mvScript';
-    s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js';
+    s.src = 'https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js';
     const partir = () => { pedirModelo(elegido.dataset.cuadro); document.head.append(s); };
     if (!LOCAL) return partir();
     const d = document.createElement('script');
