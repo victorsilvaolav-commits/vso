@@ -1,0 +1,5 @@
+# Todas las páginas se pueden mostrar en buscadores
+User-agent: *
+Allow: /
+
+Sitemap: https://vso.cl/sitemap.xml
